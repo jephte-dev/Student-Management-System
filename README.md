@@ -1,48 +1,34 @@
 # Student Management System
 
 ## About the Project
+This is a simple Student Management System developed in C++.
 
-This is a simple Student Management System developed using C++.
-
-The project allows users to manage student information through a command-line interface.
-
-It was created as a practical project to improve my C++ programming skills.
+The project was created to practice programming fundamentals and object-oriented problem-solving.
 
 ## Features
-
-- Add new students
+- Add a new student
 - Display all students
-- Search for students by ID
-- Interactive menu
-- Basic input validation
+- Search for a student
+- Exit the program
 
-## Technologies Used
-
+## Technologies
 - C++
-- Standard Template Library (STL)
-- Vector
-- Struct
-- Loops and conditional statements
+- Git
+- GitHub
 
 ## How to Run
 
 Compile the program:
 
 ```bash
-g++ main.cpp -o main.exe
+g++ main.cpp -o main
 ```
 
 Run the program:
 
 ```bash
-.\main.exe
+./main
 ```
 
-## Current Limitations
-
-Student information is stored temporarily in memory. Data is lost when the program is closed.
-
 ## Author
-
-Jephte  
-Computer Science Student – Hochschule Worms, Germany.
+Jephte
