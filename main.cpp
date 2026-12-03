@@ -160,9 +160,72 @@ int main()
             cout << "Goodbye!" << endl;
             return 0;
 
+// Update Student
+case 5:
+{
+    int updateID;
+    bool found = false;
+
+    cout << "Enter student ID to update: ";
+
+    if (!(cin >> updateID))
+    {
+        cout << "Invalid ID!" << endl;
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        break;
+    }
+
+    for (Student &student : students)
+    {
+        if (student.id == updateID)
+        {
+            found = true;
+            Student updated = student;
+
+            cout << "Enter new name: ";
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            getline(cin, updated.name);
+
+            cout << "Enter new age: ";
+
+            if (!(cin >> updated.age))
+            {
+                cout << "Invalid age!" << endl;
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                break;
+            }
+
+            cout << "Enter new grade: ";
+
+            if (!(cin >> updated.grade))
+            {
+                cout << "Invalid grade!" << endl;
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                break;
+            }
+
+            student = updated;
+
+            cout << "Student updated successfully!" << endl;
+
+            break;
+        }
+    }
+
+    if (!found)
+    {
+        cout << "Student not found!" << endl;
+    }
+
+    break;
+}
+
         default:
 
-            cout << "Invalid choice! Please choose between 1 and 4." << endl;
+           cout << "Invalid choice! Please choose between 1 and 5." << endl;
         }
     }
 
