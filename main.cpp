@@ -32,6 +32,7 @@ int main()
         cout << "3. Search Student" << endl;
         cout << "4. Exit" << endl;
         cout << "5. Update Student" << endl;
+        cout << "6. Delete Student" << endl;
         cout << "\nEnter your choice: ";
 
         if (!(cin >> choice))
@@ -223,11 +224,47 @@ case 5:
     break;
 }
 
-        default:
+// Delete Student
+case 6:
+{
+    int deleteID;
+    bool found = false;
 
-           cout << "Invalid choice! Please choose between 1 and 5." << endl;
+    cout << "Enter student ID to delete: ";
+
+    if (!(cin >> deleteID))
+    {
+        cout << "Invalid ID!" << endl;
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        break;
+    }
+
+    for (auto it = students.begin(); it != students.end(); ++it)
+    {
+        if (it->id == deleteID)
+        {
+            students.erase(it);
+            cout << "Student deleted successfully!" << endl;
+            found = true;
+            break;
         }
     }
+
+    if (!found)
+    {
+        cout << "Student not found!" << endl;
+    }
+
+    break;
+}
+
+default:
+
+          cout << "Invalid choice! Please choose between 1 and 6." << endl;
+          }
+          }
+          
 
     return 0;
 }
