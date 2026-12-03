@@ -60,7 +60,25 @@ int main()
                 break;
             }
 
-            cout << "Enter student name: ";
+// Check for duplicate ID
+bool duplicate = false;
+
+for (const Student &existing : students)
+{
+    if (existing.id == student.id)
+    {
+        duplicate = true;
+        break;
+    }
+}
+
+if (duplicate)
+{
+    cout << "Error: Student ID already exists!" << endl;
+    break;
+}
+
+         cout << "Enter student name: ";
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
             getline(cin, student.name);
 
@@ -264,7 +282,7 @@ default:
           cout << "Invalid choice! Please choose between 1 and 6." << endl;
           }
           }
-          
+
 
     return 0;
 }
