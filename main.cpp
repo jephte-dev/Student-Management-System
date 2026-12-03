@@ -2,6 +2,7 @@
 #include <string>
 #include <vector>
 #include <limits>
+#include <fstream>
 
 using namespace std;
 
@@ -14,10 +15,76 @@ struct Student
     double grade;
 };
 
+// Save students to a file
+void saveStudents(const vector<Student>& students)
+{
+    ofstream file("students.txt");
+
+    if (!file)
+    {
+        cout << "Error opening file!" << endl;
+        return;
+    }
+
+    for (const Student& student : students)
+    {
+        file << student.id << '\n';
+        file << student.name << '\n';
+        file << student.age << '\n';
+        file << student.grade << '\n';
+    }
+
+    file.close();
+
+    if (!file)
+    {
+        cout << "Error saving students!" << endl;
+        return;
+    }
+
+    cout << "Students saved successfully!" << endl;
+}
+
+// Load students from a file
+void loadStudents(vector<Student>& students)
+{
+    ifstream file("students.txt");
+
+    if (!file)
+    {
+        return;
+    }
+
+    Student student;
+
+    while (file >> student.id)
+    {
+        file.ignore(numeric_limits<streamsize>::max(), '\n');
+
+        if (!getline(file, student.name))
+        {
+            break;
+        }
+
+        if (!(file >> student.age >> student.grade))
+        {
+            break;
+        }
+
+        students.push_back(student);
+    }
+
+    file.close();
+
+    cout << students.size()
+         << " student(s) loaded successfully!" << endl;
+}
+
 int main()
 {
 
     vector<Student> students;
+    loadStudents(students);
     int choice;
 
     while (true)
@@ -33,6 +100,7 @@ int main()
         cout << "4. Exit" << endl;
         cout << "5. Update Student" << endl;
         cout << "6. Delete Student" << endl;
+        cout << "7. Save Students" << endl;
         cout << "\nEnter your choice: ";
 
         if (!(cin >> choice))
@@ -276,10 +344,15 @@ case 6:
 
     break;
 }
-
+// Save Students
+case 7:
+{
+    saveStudents(students);
+    break;
+}
 default:
 
-          cout << "Invalid choice! Please choose between 1 and 6." << endl;
+          cout << "Invalid choice! Please choose between 1 and 7." << endl;
           }
           }
 
